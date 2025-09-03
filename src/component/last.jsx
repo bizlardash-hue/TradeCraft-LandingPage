@@ -1,7 +1,7 @@
 import React from "react";
 import round from "../assets/Lastbox/round.png";
-import facebook from "../assets/lastbox/facebook.png";
-import linkedin from "../assets/lastbox/linkedin.png";
+import facebook from "../assets/Lastbox/facebook.png";
+import linkedin from "../assets/Lastbox/linkedin.png";
 
 const Last = () => {
   const categories = [
