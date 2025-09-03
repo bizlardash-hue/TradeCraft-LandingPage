@@ -13,130 +13,127 @@ import right from '../assets/thirdbox/right.png'
 import front from '../assets/thirdbox/front.png'
 import round from '../assets/thirdbox/round.png'
 
-const thirdbody = () => {
+const ThirdBody = () => {
+    const categories = [
+        { icon: star, name: 'Trending' },
+        { icon: pen, name: 'Design & Style' },
+        { icon: dhand, name: 'Business' },
+        { icon: writting, name: 'Writing' },
+        { icon: gallery, name: 'Art & Entertainment' },
+        { icon: home, name: 'Home & Lifestyle' },
+        { icon: music, name: 'Music' },
+        { icon: vector, name: 'Food' }
+    ];
+
+    const profiles = [
+        { img: per1, name: "Daniel H. Pink", role: "American writer", duration: "2 hour 58 minutes" },
+        { img: per2, name: "Chris Anderson", role: "American economist", duration: "1 hour 30 minutes" },
+        { img: per1, name: "Malcolm Gladwell", role: "American writer", duration: "2 hour 15 minutes" }
+    ];
+
+   
+
     return (
-        <div className='bg-zinc-950 w-full h-auto text-white '>
-            <div className='text-center text-white pt-30 pb-5 font-Lato font-bold text-5xl'>
-                <p pt-10>Here are some sources of inspirations</p>
-                <p className='pt-4'>to help uplift your spirits</p>
-            </div>
-            {/* for a row arrangement. */}
-            <div className='flex flex-wrap items-center  justify-center gap-5 p-5 pb-3.5 pt-15'>
-                {/* content in side the row-1.  */}
-                <div className='flex flex-wrap justify-center items-center rounded border p-3 border-white gap-2.5 cursor-pointer hover:bg-zinc-600'>
-                    {/* for box-1.  */}
-                    <img src={star} alt="" />
-                    <div>Trending</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-3 gap-2.5 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-2.  */}
-                    <img src={pen} alt="" />
-                    <div>Design & Style</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-3 gap-2.5 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-3.  */}
-                    <img src={dhand} alt="" />
-                    <div>Business</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-3 gap-2.5 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-4.  */}
-                    <img src={writting} alt="" />
-                    <div>Business</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-3 gap-2.5 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-5.  */}
-                    <img src={gallery} alt="" />
-                    <div>Art & Entertainment</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-3 gap-2.5 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-6.  */}
-                    <img src={home} alt="" />
-                    <div>Home & Lifestyle</div>
-                </div>
+        <div className='relative w-full min-h-screen bg-gradient-to-b from-slate-50 via-indigo-50/30 to-white'>
+            {/* Background layers */}
+            <div className='absolute inset-0 bg-gradient-to-tr from-indigo-50 via-transparent to-slate-50/50'></div>
+            <div className='absolute inset-0 bg-grid-pattern opacity-5'></div>
+            
+            {/* Content container */}
+            <div className='relative z-10 w-full min-h-screen'>
+                <div className='container mx-auto px-4 backdrop-blur-sm'>
+                    {/* Header Section */}
+                    <div className='text-center py-12'>
+                        <h2 className='text-slate-900 font-bold font-Lato text-5xl mb-2'>
+                            Here are some sources of
+                            <span className='text-indigo-600'> inspirations</span>
+                        </h2>
+                        <p className='text-slate-700 font-bold font-Lato text-4xl'>
+                            to help uplift your spirits
+                        </p>
+                    </div>
 
-            </div>
+                    {/* Categories Grid */}
+                    <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 max-w-6xl mx-auto mb-12'>
+                        {categories.map((category, index) => (
+                            <div 
+                                key={index}
+                                className='flex items-center justify-center gap-2 px-4 py-3 
+                                         rounded-xl border border-slate-200 bg-white
+                                         hover:bg-indigo-600 hover:text-white hover:border-transparent
+                                         transition-all duration-300 cursor-pointer group
+                                         shadow-sm hover:shadow-lg hover:shadow-indigo-600/10'
+                            >
+                                <img 
+                                    src={category.icon} 
+                                    alt={category.name}
+                                    className='w-6 h-6 transition-transform group-hover:scale-110'
+                                />
+                                <span className='text-sm font-medium text-slate-700 group-hover:text-white whitespace-nowrap'>
+                                    {category.name}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
 
-            {/* for the 2nd row arrangement.  */}
-            <div className='flex flex-wrap items-center justify-center gap-4 pt-1.5'>
-                {/* content in side the row-2.  */}
-                <div className='flex flex-wrap justify-center items-center rounded border p-2 gap-2 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-1.  */}
-                    <img src={pen} alt="" />
-                    <div>Design & Style</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-2 gap-2 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-2.  */}
-                    <img src={home} alt="" />
-                    <div>Home & Lifestyle</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-2 gap-2 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-3.  */}
-                    <img src={music} alt="" />
-                    <div>Music</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-2 gap-2 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-4.  */}
-                    <img src={vector} alt="" />
-                    <div>Food</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-2 gap-2 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-5.  */}
-                    <img src={writting} alt="" />
-                    <div>Writting</div>
-                </div>
-                <div className='flex flex-wrap justify-center items-center rounded border p-2 gap-2 cursor-pointer hover:bg-zinc-600 bg-zinc-700 border-zinc-700'>
-                    {/* for box-6.  */}
-                    <img src={gallery} alt="" />
-                    <div>Art & Entertainment</div>
-                </div>
+                    {/* Profile Cards Section */}
+                    <div className='flex items-center justify-center gap-8 mb-12'>
+                        <button className='p-4 hover:scale-110 transition-transform duration-300 
+                                         bg-white rounded-full shadow-md hover:shadow-lg
+                                         hover:bg-indigo-50 border border-slate-200'>
+                            <img src={right} alt="Previous" className='w-8 h-8' />
+                        </button>
 
-            </div>
-            {/* it is for the man pic.  */}
-            <div className='flex flex-wrap justify-center items-center gap-5 p-5 pt-18'>
-                <div className='gap-5 p-10'>
-                    <img className='cursor-pointer hover:border-3xl' src={right} alt="" />
+                        <div className='grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl'>
+                            {profiles.map((profile, index) => (
+                                <div key={index} 
+                                     className='bg-white rounded-xl border border-slate-200 
+                                              shadow-lg hover:shadow-xl hover:shadow-indigo-600/10 
+                                              transition-all duration-300
+                                              overflow-hidden hover:transform hover:scale-105'
+                                >
+                                    <img 
+                                        src={profile.img} 
+                                        alt={profile.name} 
+                                        className='w-full h-48 object-cover'
+                                    />
+                                    <div className='p-4'>
+                                        <h3 className='text-slate-900 font-bold font-poppins text-xl mb-1'>
+                                            {profile.name}
+                                        </h3>
+                                        <p className='text-indigo-600 font-poppins mb-1'>
+                                            {profile.role}
+                                        </p>
+                                        <p className='text-slate-500 font-poppins'>
+                                            {profile.duration}
+                                        </p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <button className='p-4 hover:scale-110 transition-transform duration-300 
+                                         bg-white rounded-full shadow-md hover:shadow-lg
+                                         hover:bg-indigo-50 border border-slate-200'>
+                            <img src={front} alt="Next" className='w-8 h-8' />
+                        </button>
+                    </div>
+
+                    {/* Navigation Dots */}
+                    <div className='flex justify-center gap-2 pb-8'>
+                        {[...Array(5)].map((_, i) => (
+                            <div 
+                                key={i}
+                                className={`cursor-pointer transition-all duration-300 rounded-full
+                                          ${i === 2 ? 'w-2.5 h-2.5 bg-indigo-600' : 'w-1.5 h-1.5 bg-slate-300'}
+                                          hover:bg-indigo-400`}
+                            />
+                        ))}
+                    </div>
                 </div>
-                {/* Here make that.  */}
-                <div className='flex items-start h-93 bg-white w-65 rounded-xl border border-white flex-col'>
-                    <img className='w-65 h-70 rounded-xl' src={per1} alt="" />
-                    <h1 className='text-black font-bold font-poppins pt-1 pl-2 text-xl'>Daniel H. Pink</h1>
-                    <div className='text-black font-poppins pl-2'>American writer</div>
-                    <div className='text-black font-poppins pl-2'>2 hour 58 minutes</div>
-                </div>
-                <div className='flex items-start h-93 bg-white w-64 rounded-xl border border-white flex-col'>
-                    <img className='w-65 h-70 rounded-xl' src={per2} alt="" />
-                    <h1 className='text-black font-bold font-poppins pt-1 pl-2 text-xl'>Daniel H. Pink</h1>
-                    <div className='text-black font-poppins pl-2'>American economis </div>
-                    <div className='text-black font-poppins pl-2'>2 hour 58 minutes</div>
-                </div>
-                <div className='flex items-start h-93 bg-white w-65 rounded-xl border border-white flex-col'>
-                    <img className='w-65 h-70 rounded-xl' src={per1} alt="" />
-                    <h1 className='text-black font-bold font-poppins pt-1 pl-2 text-xl'>Daniel H. Pink</h1>
-                    <div className='text-black font-poppins pl-2'>American writer</div>
-                    <div className='text-black font-poppins pl-2'>2 hour 58 minutes</div>
-                </div>
-                <div className='flex items-start h-93 bg-white w-64 rounded-xl border border-white flex-col'>
-                    <img className='w-65 h-70 rounded-xl' src={per2} alt="" />
-                    <h1 className='text-black font-bold font-poppins pt-1 pl-2 text-xl'>Daniel H. Pink</h1>
-                    <div className='text-black font-poppins pl-2'>American economis </div>
-                    <div className='text-black font-poppins pl-2'>2 hour 58 minutes</div>
-                </div>
-                <div className='p-10'>
-                    <img className='cursor-pointer hover:border-3xl'  src={front} alt="" />
-                </div>
-            </div>            
-            {/* for circle animations. */}
-            <div className='flex flex-wrap items-center gap-1.5 justify-center p-7.5 pb-15'>
-                <img className='w-1.5 h-1.5 cursor-pointer' src={round} alt="" />
-                <img className='w-1.5 h-1.5 cursor-pointer' src={round} alt="" />
-                <img className='w-2.5 h-2.5 cursor-pointer' src={round} alt="" />
-                <img className='w-1.5 h-1.5 cursor-pointer' src={round} alt="" />
-                <img className='w-1.5 h-1.5 cursor-pointer' src={round} alt="" />
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default thirdbody
-
-
+export default ThirdBody;

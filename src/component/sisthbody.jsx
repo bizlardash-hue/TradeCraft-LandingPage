@@ -2,38 +2,48 @@ import React from 'react'
 import stars from '../assets/sisthbox/stars.png'
 import round from '../assets/sisthbox/round.png'
 
-const sisthbody = () => {
+const SisthBody = () => {
     return (
-        <div className='flex items-center justify-center'>
-            <div className='flex items-center justify-center p-4 pt-7 h-auto w-280 flex-col'>
-                <h1 className='text-3xl font-bold font-poppins'>Happy Customer Reviews</h1>
+        <div className='relative bg-slate-50 min-h-fit w-full py-16'>
+            {/* Background gradient overlay */}
+            <div className='absolute inset-0 bg-gradient-to-b from-indigo-50/50 to-transparent'></div>
+            
+            <div className='relative z-10 container mx-auto px-4'>
+                <h1 className='text-4xl font-bold font-poppins text-slate-900 text-center mb-12'>
+                    Happy Customer Reviews
+                    <div className='w-24 h-1 bg-gradient-to-r from-indigo-600 to-indigo-400 mx-auto mt-4'></div>
+                </h1>
 
-                <div className='p-5 flex flex-row gap-14 pt-12 '>
-                    {/* for box1. */}
-                    <div className='flex flex-col bg-zinc-700 rounded-2xl text-white text-xl'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto'>
+                    {/* Review Card 1 */}
+                    <div className='bg-white rounded-2xl border border-slate-200 p-6 
+                                  shadow-lg hover:shadow-xl hover:shadow-indigo-600/10
+                                  transition-all duration-300 hover:scale-[1.02]'>
                         <div>
-                            <img className='pl-5 pt-3.5 p-3' src={stars} alt="" />
-                            {/* addall img.  */}
+                            <img className='h-6 mb-4' src={stars} alt="5 star rating" />
                         </div>
-                        <p className='pl-5 pt-1 p-2'>Quality products and 5 star service, the service is done with joy, and the way we are treated are the best things we can have in our trade. I really liked the service and the differentiated value.</p>
-                        <div className='flex justify-between'>
-                            <p className='pl-5 p-1 font-poppins flex justify-center items-center-safe'>Sonia</p>
-                            {/* here also img.  */}
-                            <img className='pr-5' src={round} alt="" />
+                        <p className='text-slate-700 text-lg mb-6 leading-relaxed'>
+                            Quality products and 5 star service, the service is done with joy, and the way we are treated are the best things we can have in our trade. I really liked the service and the differentiated value.
+                        </p>
+                        <div className='flex justify-between items-center'>
+                            <p className='font-poppins font-semibold text-indigo-600'>Sonia</p>
+                            <img className='w-10 h-10 rounded-full border-2 border-indigo-400' src={round} alt="Sonia's profile" />
                         </div>
                     </div>
 
-
-                    <div className='flex flex-col bg-zinc-700 rounded-2xl text-white text-xl'>
+                    {/* Review Card 2 */}
+                    <div className='bg-white rounded-2xl border border-slate-200 p-6 
+                                  shadow-lg hover:shadow-xl hover:shadow-indigo-600/10
+                                  transition-all duration-300 hover:scale-[1.02]'>
                         <div>
-                            <img className='pl-5 pt-3.5 p-3' src={stars} alt="" />
-                            {/* addall img.  */}
+                            <img className='h-6 mb-4' src={stars} alt="5 star rating" />
                         </div>
-                        <p className='pl-5 pt-1 p-2'>Quality products and 5 star service, the service is done with joy, and the way we are treated are the best things we can have in our trade. I really liked the service and the differentiated value.</p>
-                        <div className='flex justify-between'>
-                            <p className='pl-5 p-1 font-poppins flex justify-center items-center-safe'>Sonia</p>
-                            {/* here also img.  */}
-                            <img className='pr-5' src={round} alt="" />
+                        <p className='text-slate-700 text-lg mb-6 leading-relaxed'>
+                            Quality products and 5 star service, the service is done with joy, and the way we are treated are the best things we can have in our trade. I really liked the service and the differentiated value.
+                        </p>
+                        <div className='flex justify-between items-center'>
+                            <p className='font-poppins font-semibold text-indigo-600'>Sonia</p>
+                            <img className='w-10 h-10 rounded-full border-2 border-indigo-400' src={round} alt="Sonia's profile" />
                         </div>
                     </div>
                 </div>
@@ -42,4 +52,4 @@ const sisthbody = () => {
     )
 }
 
-export default sisthbody
+export default SisthBody

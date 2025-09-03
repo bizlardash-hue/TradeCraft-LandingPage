@@ -4,74 +4,99 @@ import facebook from "../assets/lastbox/facebook.png";
 import linkedin from "../assets/lastbox/linkedin.png";
 
 const Last = () => {
+  const categories = [
+    "Competency Development", "Entrepreneurship", "Life Culture", "Gastronomy",
+    "Sustainability", "Leadership", "Marketing", "Finance", "Health", "History", "Music"
+  ];
+
+  const instructors = [
+    "Ergin Atman", "Prof. Methew Swith", "Prof. Cshew", "Argun Mehta",
+    "Asaf Savas", "Mario", "Azgur Ali", "Ounce Methab", "Egin"
+  ];
+
   return (
-    <div className="bg-zinc-900">
-      {/* Logo + Title */}
-      <div className="flex flex-row p-12 pl-20 gap-2 items-center">
-        <img src={round} alt="TradeCraft Logo" />
-        <div className="font-poppins font-bold text-2xl text-white">TradeCraft</div>
+    <footer className="bg-slate-900 px-6 md:px-12 lg:px-20 py-16">
+      {/* Logo Section */}
+      <div className="flex items-center gap-3 mb-16">
+        <img 
+          src={round} 
+          alt="TradeCraft Logo" 
+          className="w-10 h-10 object-contain"
+        />
+        <h1 className="font-poppins font-bold text-2xl text-indigo-400">
+          TradeCraft
+        </h1>
       </div>
 
-      {/* Categories & Instructors */}
-      <div className="text-white pb-3 pl-20">
-        <div className="grid grid-cols-3 gap-4 font-bold text-2xl pb-3">
-          <div>CATEGORIES</div>
-          <div>INSTRUCTORS</div>
-          <div>INSTRUCTORS</div>
+      {/* Content Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 mb-16">
+        {/* Categories */}
+        <div>
+          <h2 className="font-bold text-xl text-indigo-400 mb-6">CATEGORIES</h2>
+          <ul className="space-y-3">
+            {categories.map((category, index) => (
+              <li 
+                key={index}
+                className="text-slate-400 hover:text-indigo-400 transition-colors 
+                         duration-200 cursor-pointer text-sm"
+              >
+                {category}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 text-sm">
-          <ul>
-            <li>Competency Development</li>
-            <li>Entrepreneurship</li>
-            <li>Life Culture</li>
-            <li>Gastronomy</li>
-            <li>Sustainability</li>
-            <li>Leadership</li>
-            <li>Marketing</li>
-            <li>Finance</li>
-            <li>Health</li>
-            <li>History</li>
-            <li>Music</li>
+        {/* First Instructors Column */}
+        <div>
+          <h2 className="font-bold text-xl text-indigo-400 mb-6">INSTRUCTORS</h2>
+          <ul className="space-y-3">
+            {instructors.map((instructor, index) => (
+              <li 
+                key={index}
+                className="text-slate-400 hover:text-indigo-400 transition-colors 
+                         duration-200 cursor-pointer text-sm"
+              >
+                {instructor}
+              </li>
+            ))}
           </ul>
+        </div>
 
-          <ul>
-            <li>Ergin Atman</li>
-            <li>Prof. Methew Swith</li>
-            <li>Prof. Cshew</li>
-            <li>Argun Mehta</li>
-            <li>Asaf Savas</li>
-            <li>Mario</li>
-            <li>Azgur Ali</li>
-            <li>Ounce Methab</li>
-            <li>Egin</li>
-            <li>Ounce Methab</li>
-            <li>Azgur Ali</li>
-          </ul>
-
-          <ul>
-            <li>Ergin Atman</li>
-            <li>Prof. Methew Swith</li>
-            <li>Prof. Cshew</li>
-            <li>Argun Mehta</li>
-            <li>Asaf Savas</li>
-            <li>Mario</li>
-            <li>Azgur Ali</li>
-            <li>Ounce Methab</li>
-            <li>Egin</li>
-            <li>Ounce Methab</li>
-            <li>Azgur Ali</li>
+        {/* Second Instructors Column */}
+        <div>
+          <h2 className="font-bold text-xl text-indigo-400 mb-6">INSTRUCTORS</h2>
+          <ul className="space-y-3">
+            {instructors.map((instructor, index) => (
+              <li 
+                key={index}
+                className="text-slate-400 hover:text-indigo-400 transition-colors 
+                         duration-200 cursor-pointer text-sm"
+              >
+                {instructor}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
-      {/* Footer */   }
-      <div>
-        <div className="flex flex-end justify-end gap-3 p-5 pr-25 pt=2">
-          <img src={facebook} alt="" />
-          <img src={linkedin} alt="" />
+
+      {/* Footer Bottom */}
+      <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row 
+                    justify-between items-center gap-4">
+        <p className="text-slate-500 text-sm">
+          © 2025 TradeCraft. All rights reserved.
+        </p>
+        <div className="flex items-center gap-4">
+          <a href="#" className="text-slate-400 hover:text-indigo-400 
+                                transform hover:scale-110 transition-all duration-200">
+            <img src={facebook} alt="Facebook" className="w-6 h-6 opacity-75 hover:opacity-100" />
+          </a>
+          <a href="#" className="text-slate-400 hover:text-indigo-400 
+                                transform hover:scale-110 transition-all duration-200">
+            <img src={linkedin} alt="LinkedIn" className="w-6 h-6 opacity-75 hover:opacity-100" />
+          </a>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };
 
